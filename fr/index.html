@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="ru" href="../">
+<link rel="alternate" hreflang="fr" href="./">
+<title>Anna Lavrenchuk — hypnose ericksonienne</title>
+<meta name="description" content="Accompagnement psychologique et hypnose ericksonienne en ligne et en présentiel en France. Perte de poids, habitudes alimentaires, estime de soi, soutien émotionnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Medeo Serif';src:url('../fonts/MedeoSerif-Regular.ttf') format('truetype');font-weight:100 900;font-display:swap}
+/* VOICE: тихий, тёплый, взрослый — как разговор в светлом кабинете под вечер.
+   IDEA: страница ведёт себя как приглашение в кабинет: свет из окна, бумага, дерево.
+   PICTURE: две фотографии Анны в золотом свете — у стола и в кресле у окна.
+   COLOUR and TYPE: слоновая кость и песок, мята как опора, терракота как акцент; Cormorant Garamond + Manrope.
+   LAYOUT: первый экран — текст и большое фото, дальше спокойные полосы, запись и вопросы ближе к концу. */
+/* Палитра «Спокойный дом»: слоновая кость 50% · песок 25% · мята 15% · терракота 10%.
+   Тёмный цвет текста — единственный цвет вне палитры, он нужен для читаемости. */
+:root{color-scheme:light;
+--bg:#FBF7EE;--ink:#3A332B;--muted:#5C534A;
+--sand:#F3E6CF;--sand2:#E8D5B5;--mint:#C9E8D8;--mint2:#A8D8C0;
+--mint-ink:#3A332B;--line:#EAE0CA;--card:#FFFDF7;
+--clay:#B56C4E;--btn:#DB9A7E;--btn-hover:#CC8566;--btn-ink:#3A332B;
+--serif:'Medeo Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,4.4vw,54px)}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:19px;font-weight:600;margin:0;line-height:1.35}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:580px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border-radius:999px;font:600 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);transition:transform .12s ease-out,background-color .2s}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn:active{transform:scale(.97);transition-duration:60ms}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--sand2);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* шапка: прозрачная над фото, матовая капсула при прокрутке */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:12px max(2vw,10px) 0;pointer-events:none}
+.bar{pointer-events:auto;max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:8px 8px 8px 22px;border-radius:999px;border:1px solid transparent;background:rgb(251 247 238/0);backdrop-filter:blur(0) saturate(100%);-webkit-backdrop-filter:blur(0) saturate(100%);transition:background-color .35s cubic-bezier(.2,.8,.2,1),backdrop-filter .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+header.solid .bar{background:rgb(251 247 238/.68);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-color:rgb(255 255 255/.55);box-shadow:0 10px 30px rgb(58 51 43/.10)}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;letter-spacing:-.01em}
+.logo b{font-family:var(--serif);font-size:25px;font-weight:400}
+.logo span{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+nav.menu{display:flex;gap:2px}
+nav.menu a{text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background-color .2s,color .2s}
+nav.menu a:hover{background:rgb(232 213 181/.55)}
+nav.menu a[aria-current="true"]{background:var(--sand2)}
+header:not(.solid) .logo,header:not(.solid) .logo span,header:not(.solid) nav.menu a,header:not(.solid) .menu-btn{color:#FFFDF7}
+header:not(.solid) nav.menu a:hover,header:not(.solid) nav.menu a[aria-current="true"]{background:rgb(255 253 247/.16)}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;transition:background-color .2s,transform .12s}
+.menu-btn:active{transform:scale(.94)}
+.right{display:flex;align-items:center;gap:6px}
+.sheet{pointer-events:auto;position:absolute;top:calc(100% + 8px);right:max(2vw,10px);width:min(320px,calc(100vw - 20px));padding:10px;border-radius:26px;background:rgb(251 247 238/.86);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgb(255 255 255/.6);box-shadow:0 24px 60px rgb(58 51 43/.18);transform-origin:top right;transform:scale(.92) translateY(-6px);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .2s,visibility 0s .32s}
+.sheet.open{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .2s,visibility 0s}
+.sheet a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:16px;text-decoration:none;font-size:17px;font-weight:500;color:var(--ink)}
+.sheet a:hover,.sheet a[aria-current="true"]{background:var(--sand2)}
+.sheet .btn{margin-top:6px;width:100%}
+@media(max-width:960px){nav.menu{display:none}.menu-btn{display:inline-flex}.bar>.right>.btn{display:none}}
+@media(min-width:961px){.sheet{display:none}}
+
+/* первый экран */
+.hero{position:relative;overflow:hidden;min-height:clamp(640px,60vw,900px);display:flex;align-items:center;background:#E9DCC6}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 35%;animation:fade 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(120px,9vw,150px) clamp(130px,11vw,170px)}
+.hero .text{display:flex;flex-direction:column;gap:26px;max-width:min(620px,46vw)}
+.hero h1{font-size:clamp(40px,4.9vw,70px);line-height:1.02;letter-spacing:-.02em}
+.hero .lead{font-size:clamp(18px,1.5vw,21px);font-weight:500;letter-spacing:.005em;max-width:520px}
+.hero .text>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .text>:nth-child(2){animation-delay:.08s}.hero .text>:nth-child(3){animation-delay:.16s}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+/* полоса фактов */
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:500}
+.facts li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.strip{position:absolute;z-index:2;left:0;right:0;bottom:clamp(20px,2.4vw,32px)}
+.hero .strip .wrap{padding-block:0}
+.strip .facts{display:inline-flex;padding:14px 24px;border-radius:20px;color:#FFFDF7;background:rgb(40 33 26/.26);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgb(255 253 247/.22);animation:rise .7s .28s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:1061px){
+/* фото ровно на высоту экрана */
+.hero{height:100vh;height:100svh;min-height:600px}
+.hero .wrap{padding-block:96px 110px}
+/* текст и полоса фактов начинаются там же, где имя в шапке:
+   край капсулы = max((ширина − 1240)/2, max(2vw,10px)), плюс её внутренний отступ 23px */
+.hero .wrap,.hero .strip .wrap{max-width:none;margin:0;padding-inline:max(64px,calc((100% - 1440px) / 2 + 64px))}
+.hero-bg{filter:brightness(.88)}
+.hero h1,.hero .lead{color:#FFFDF7}
+.hero .btn.ghost{color:#FFFDF7;border-color:#FFFDF7}.hero .btn.ghost:hover{background:rgb(255 253 247/.15)}
+}
+@keyframes fade{from{opacity:0;transform:scale(1.04)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:1060px){
+.hero{display:block;min-height:0;background:var(--bg)}
+.hero-bg{position:static;height:52vh;height:52svh;min-height:280px;aspect-ratio:auto;object-position:76% 40%}
+.hero .wrap{padding-block:32px 8px}.hero .text{max-width:640px}
+.hero h1{color:var(--ink)}
+.strip{position:static}.strip .facts{display:flex;padding:0 0 48px;color:var(--muted);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0}
+}
+@media(max-width:600px){
+/* одинаковый левый край у имени в шапке и у всего контента */
+.wrap{padding-inline:24px}
+header{padding:8px 8px 0}.bar{padding:6px 6px 6px 15px}.sheet{right:8px}
+.hero-bg{object-position:74% 40%}
+.hero .wrap{padding-block:26px 6px}.hero .text{gap:20px}
+.hero h1{font-size:clamp(27px,8.2vw,34px);line-height:1.12}
+.hero .lead{font-size:17px}
+.actions{align-items:center;gap:6px 18px}
+.hero .btn.ghost{border:0;padding:12px 2px;min-height:44px;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.strip .facts{padding-bottom:40px;gap:8px}.facts li{white-space:normal;font-size:14.5px}
+}
+@media(max-width:480px){.logo b{font-size:22px}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-bg,.hero .text>*,.strip .facts{animation:none}html{scroll-behavior:auto}.btn,.bar,.sheet{transition:none}}
+@media(prefers-reduced-transparency:reduce){header.solid .bar,.sheet{background:#FBF7EE;backdrop-filter:none;-webkit-backdrop-filter:none}.strip .facts{background:rgb(40 33 26/.6);backdrop-filter:none}}
+
+/* направления */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:44px}
+.head p{max-width:440px}
+
+/* метод */
+.method{background:var(--sand2)}
+.method .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mcard{background:var(--bg);border-radius:28px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:16px}
+.mcard h2{font-size:clamp(30px,3.4vw,42px)}
+.mcard p{font-size:17px;color:var(--muted)}
+@media(max-width:760px){.method .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* обо мне */
+
+/* форматы */
+.prices{background:#F7F1E3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.price.main{background:var(--mint);border-color:var(--mint2)}
+.price .sum{font-family:var(--serif);font-size:52px;font-weight:400;line-height:1;white-space:nowrap}
+.price .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted)}
+.price .meta span{white-space:nowrap}
+.price p{color:var(--muted);flex:1}
+.count{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,36px);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px 40px}
+.count p{color:var(--muted)}
+@media(max-width:700px){.count{grid-template-columns:minmax(0,1fr)}}
+
+/* вопросы */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:600;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;font-style:normal;font-size:26px;line-height:1;color:var(--clay);transition:transform .2s}
+details p{margin-top:10px;color:var(--muted);max-width:680px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* контакты */
+.contact{background:var(--card);border:1px solid var(--line);border-radius:40px;padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ways{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ways li{display:flex;gap:14px;align-items:flex-start}
+.ways i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--clay)}
+.ways small{display:block;color:var(--muted);font-size:13px}
+.ways a{font-weight:600;text-decoration:none;white-space:nowrap}
+.ways a:hover{color:var(--clay)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,textarea,select{font:inherit;font-size:16px;font-weight:400;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:110px}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--muted);font-size:14px}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--clay)}
+.sent{display:none;padding:16px 18px;border-radius:14px;background:var(--mint);color:var(--mint-ink);font-weight:600}
+.sent.on{display:block}
+.demo{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+
+/* подвал */
+/* подвал: бренд и три колонки, ниже две юридические заметки и нижняя строка */
+footer{background:#EAE0CA;font-size:14px;line-height:1.6;color:var(--muted)}
+footer .wrap{padding-block:clamp(48px,6vw,72px) 28px}
+footer a{text-decoration:none;transition:color .2s}
+footer a:not(.btn):hover{color:var(--clay);text-decoration:underline;text-underline-offset:4px}
+footer ul,footer dl,footer dd{list-style:none;margin:0;padding:0}
+.f-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.15fr) minmax(0,1.15fr);gap:36px 40px;padding-bottom:44px}
+.f-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.f-brand>a:first-child{text-decoration:none}
+.f-brand b{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15;color:var(--ink)}
+.f-brand p{max-width:270px}
+.f-brand .btn{margin-top:4px}
+.f-col h2{font-family:'Manrope',system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);margin:6px 0 14px}
+.f-col ul{display:flex;flex-direction:column;gap:6px}
+.f-col li a{display:inline-block;padding:2px 0;overflow-wrap:anywhere}
+.f-col dl{display:flex;flex-direction:column;gap:12px}
+.f-col dt{font-size:13px;opacity:.85}
+.f-col dd{color:var(--ink)}
+.f-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;padding-top:32px;border-top:1px solid #D9C09A}
+.f-notes>div{font-size:13.5px}
+.f-notes h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.f-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin-top:32px;padding-top:22px;border-top:1px solid #D9C09A;font-size:13px}
+.f-bar .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:1060px){.f-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.f-notes{grid-template-columns:minmax(0,1fr)}.f-bar{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.f-top{grid-template-columns:minmax(0,1fr);gap:30px}.f-col h2{margin:0 0 10px}.f-col li a{padding:6px 0}}
+/* дерево «С чем я работаю» (макеты Figma: 1440, 834, 390) */
+.grove{container-type:inline-size;overflow:hidden;padding-block:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stage{--W:1440;--H:985;--u:min(1px,calc(100cqw / 1300));position:relative;width:calc(var(--W)*var(--u));height:calc(var(--H)*var(--u));left:calc((100cqw - var(--W)*var(--u))/2)}
+.stage ul{list-style:none;margin:0;padding:0}
+.tree{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));overflow:visible}
+.tree.t-t,.tree.t-p,.node .short{display:none}
+.node{--is:64;position:absolute;left:calc(var(--dx)*var(--u));top:calc(var(--dy)*var(--u));width:calc(460*var(--u));display:flex;gap:calc(16*var(--u));align-items:flex-start;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
+.node.left{flex-direction:row-reverse;text-align:right}
+.node .ico{flex:none;width:calc(var(--is)*var(--u));height:calc(var(--is)*var(--u));border-radius:50%;display:grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.node .ico svg{width:calc(24*var(--u));height:calc(24*var(--u));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.node .txt{flex:1;display:flex;flex-direction:column;gap:calc(12*var(--u));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.node h3{font-size:calc(19*var(--u));line-height:1.35;transition:color .3s}
+.node p{font-size:calc(15.5*var(--u));line-height:1.6;color:var(--muted);transition:color .3s}
+.node.on .ico{transform:scale(1.16);box-shadow:0 0 0 calc(8*var(--u)) rgb(168 216 192/.28),0 10px 26px rgb(58 51 43/.14)}
+.node.on .ico svg{transform:scale(1.1)}
+.node.on.left .txt{transform:translateX(calc(-6*var(--u)))}
+.node.on.right .txt{transform:translateX(calc(6*var(--u)))}
+.node.on h3{color:var(--clay)}.node.on p{color:var(--ink)}
+.node:focus-visible .ico{outline:2px solid var(--clay);outline-offset:4px}
+.tree .leaf{transform-box:view-box;transition:fill .4s}
+.tree .on .leaf.dark{fill:#86C5A8}.tree .on .leaf.light{fill:#A8D8C0}
+.tree .sap{stroke:#B56C4E;stroke-linecap:round;fill:none;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.3,1),opacity .3s}
+.tree .on .sap{stroke-dashoffset:0;opacity:.85}
+@media(max-width:1099px){
+.stage{--W:834;--H:1040;--u:min(1.1px,calc(100cqw / 834))}
+.tree.t-d{display:none}.tree.t-t{display:block}
+.node{--is:48;left:calc(var(--tx)*var(--u));top:calc(var(--ty)*var(--u));width:calc(302*var(--u))}
+.node .long{display:none}.node .short{display:inline}
+}
+@media(max-width:699px){
+.stage{--W:390;--H:960;--u:min(1.15px,calc(100cqw / 390))}
+.tree.t-t{display:none}.tree.t-p{display:block}
+.node{left:calc(var(--px)*var(--u));top:calc(var(--py)*var(--u));width:calc(308*var(--u))}
+.node.left{flex-direction:row;text-align:left}
+.node.on.left .txt{transform:translateX(calc(6*var(--u)))}
+}
+@media(prefers-reduced-motion:reduce){.node .ico,.node .ico svg,.node .txt,.tree .sap{transition:opacity .2s}.node.on .ico,.node.on .ico svg,.node.on .txt{transform:none!important}}
+/* «Анна Лавренчук» — тёмная колонка (макеты Figma: 1440, 834, 390) */
+.anna{position:relative;background:#221A13;min-height:clamp(640px,100svh,872px);display:flex;overflow:hidden}
+.anna picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.panel{--pl:max(64px,calc((100% - 1440px)/2 + 64px));position:relative;display:flex;flex-direction:column;justify-content:center;gap:28px;width:calc(var(--pl) + 558px);max-width:56%;padding:64px 48px 64px var(--pl);background:rgb(34 26 19/.91);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);color:#E4D8C6}
+.panel h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:55px;color:#FBF7EE}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{padding:9px 15px;border:1px solid #D9997A;border-radius:20px;font-size:14px;font-weight:500;line-height:22px;color:#F2D3C4}
+.panel p{font-size:16px;line-height:1.6;max-width:484px}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:484px}
+.scan{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:zoom-in;text-align:center;font-size:13px;font-weight:500;line-height:22px;color:#C4B39C;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+.scan .sheet-img{display:block;width:100%;aspect-ratio:232/164;overflow:hidden;border-radius:6px;box-shadow:0 8px 18px rgb(0 0 0/.35)}
+.scan img{width:100%;height:100%;object-fit:cover}
+.scan:hover{transform:translateY(-4px);color:#FBF7EE}.scan:active{transform:scale(.97)}
+.scan:focus-visible{outline:2px solid #D9997A;outline-offset:4px;border-radius:6px}
+@media(max-width:1099px){
+.anna{display:block;min-height:0}
+.anna picture>img{position:static;display:block;height:auto;aspect-ratio:834/780;object-position:50% 0}
+.panel{width:auto;max-width:none;margin-top:-20.9%;padding:40px 56px;gap:20px;border-radius:32px 32px 0 0}
+.panel p,.scans{max-width:none}
+}
+@media(max-width:699px){
+.anna picture>img{aspect-ratio:3/4}
+.panel{margin-top:-23.6%;padding:28px 24px 32px;gap:18px;border-radius:28px 28px 0 0}
+.panel h2{font-size:clamp(32px,9.7vw,38px)}
+.scans{gap:14px}.scan{font-size:12px}.scan .sheet-img{aspect-ratio:164/112;border-radius:4px}
+}
+/* просмотр документа */
+.viewer{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#17110C;color:#FBF7EE}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:32px;padding:36px 36px 32px;animation:vin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:scale(.98)}}
+.viewer::backdrop{background:#17110C}
+.v-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.v-top h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,36px);line-height:1.2;padding-left:max(0px,calc((100% - 900px)/2 - 0px));flex:1}
+.v-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #D9997A;background:transparent;color:#F2D3C4;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,transform .12s}
+.v-btn:hover{background:rgb(217 153 122/.18)}.v-btn:active{transform:scale(.94)}
+.v-btn:focus-visible,.v-thumb:focus-visible{outline:2px solid #F2D3C4;outline-offset:3px}
+.v-mid{display:grid;grid-template-columns:52px minmax(0,900px) 52px;justify-content:space-between;align-items:center;gap:16px;min-height:0;height:100%;padding-inline:clamp(0px,5vw,73px)}
+.v-img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 8px 18px rgb(0 0 0/.35))}
+.v-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:min(900px,100%);justify-self:center}
+.v-thumbs{grid-column:2;display:flex;gap:12px}
+.v-thumb{width:104px;height:72px;padding:0;border:3px solid transparent;border-radius:5px;background:none;overflow:hidden;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+.v-thumb img{width:100%;height:100%;object-fit:cover}
+.v-thumb[aria-current="true"]{opacity:1;border-color:#D9997A}
+.v-count{justify-self:end;font-size:14px;color:#C4B39C;white-space:nowrap}
+@media(max-width:699px){
+.viewer[open]{padding:16px;gap:12px}
+.v-mid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:16px 24px;padding:0}
+.v-mid .v-img{grid-column:1/-1;grid-row:1}.v-mid .v-btn{grid-row:2}#v-prev{justify-self:end}#v-next{justify-self:start}
+.v-bottom{grid-template-columns:1fr;justify-items:center}.v-thumbs{grid-column:1}.v-count{justify-self:center}
+.v-thumb{width:80px;height:56px}
+}
+@media(prefers-reduced-motion:reduce){.viewer[open]{animation:none}.scan{transition:color .2s}}
+@media(prefers-reduced-transparency:reduce){.panel{background:#221A13;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* первый экран по макету Figma «Первый экран — Desktop 1440» */
+header .bar{min-height:73.6px}
+.bar>.right>.btn{min-height:0;padding:8px 27px}
+@media(min-width:1061px){
+.hero-bg{object-position:52% 35%}
+.hero .wrap{padding-block:96px 121px}
+.hero .text{max-width:min(720px,52vw)}
+.hero h1{font-size:clamp(46px,4.45vw,64px);line-height:1.116;letter-spacing:-.02em}
+.hero .lead{font-size:20px;line-height:33.6px;font-weight:300;max-width:480px}
+.hero .actions .btn{min-height:0;padding:9px 27px}
+.strip{display:none}
+}
+@media(max-width:1060px){.hero .actions .btn:not(.ghost){padding-block:15px}}
+/* кнопки записи в шапке и на первом экране: вариант «шалфей» из Figma */
+header .btn,.hero .actions .btn:not(.ghost){background:#B9DCC9;border-color:#B9DCC9;color:#1F332A}
+header .btn:hover,.hero .actions .btn:not(.ghost):hover{background:#A8D8C0;border-color:#A8D8C0}
+/* поля формы: своя стрелка списка, фиксированная высота и счётчик символов */
+#f-msg{height:132px;min-height:132px;resize:none;overflow-y:auto}
+.count-chars{align-self:flex-end;font-size:13px;font-weight:400;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+/* выпадающий список «Формат» */
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:13px 18px 13px 16px;font:400 16px/1.5 'Manrope',system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.dd-btn:hover{border-color:#A8D8C0}
+.dd-btn:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.dd-btn svg{flex:none;transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+.dd.open .dd-btn{background:var(--card);border-color:#A8D8C0;box-shadow:0 0 0 4px rgb(185 220 201/.38)}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-list{position:absolute;z-index:10;left:0;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;display:flex;flex-direction:column;gap:2px;background:rgb(255 253 247/.9);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 48px rgb(58 51 43/.16);transform-origin:top center;transform:scale(.96) translateY(-6px);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .18s,visibility 0s .32s}
+.dd.open .dd-list{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .18s,visibility 0s}
+.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:9px 14px;border-radius:13px;cursor:pointer;transition:background-color .15s}
+.dd-list li span{display:flex;flex-direction:column;line-height:1.35}
+.dd-list b{font-size:16px;font-weight:500}
+.dd-list small{font-size:13px;font-weight:400;color:var(--muted)}
+.dd-list li.at{background:#F3E6CF}
+.dd-list li[aria-selected="true"]{background:#E3F2EA}
+.dd-list li[aria-selected="true"].at{background:#C9E8D8}
+.dd-list li[aria-selected="true"]::after{content:"";flex:none;width:6px;height:11px;margin-right:4px;border:solid #1F332A;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.dd-list,.dd.open .dd-list,.dd-btn svg{transition:opacity .15s;transform:none}.dd.open .dd-btn svg{transform:rotate(180deg)}}
+@media(prefers-reduced-transparency:reduce){.dd-list{background:#FFFDF7;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* обе карточки форматов одного цвета */
+.price.main{background:var(--card);border-color:var(--line)}
+/* капсула шапки: равный зазор 8px вокруг кнопки «Записаться» */
+@media(min-width:961px){
+header{padding-top:18px}
+.bar,header .bar{min-height:0;height:61.6px;padding:0 8px 0 22px}
+}
+.node{cursor:default}
+.faq details:first-child{border-top:0;padding-top:0}
+summary i{display:grid;place-items:center;width:36px;height:36px;font-size:0;border-radius:50%;transition:background-color .25s}
+/* стрелки вопросов: «перегиб» вместо поворота */
+summary i svg{overflow:visible}
+summary:hover i,details[open] summary i{background:#E3F2EA}
+summary:active i{background:#C9E8D8}
+/* появление вопросов */
+.faq details.wait{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.25,.8,.25,1),transform .55s cubic-bezier(.25,.8,.25,1)}
+.faq details.wait.in{opacity:1;transform:none}
+/* все кнопки записи одного цвета: шалфей, при наведении светлая терракота */
+.btn.book,.btn.ghost.book,header .btn.book,.hero .actions .btn.book:not(.ghost){background:#B9DCC9;border-color:#B9DCC9;color:#1F332A;transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .12s ease-out}
+@media(hover:hover){
+.btn.book:hover,.btn.ghost.book:hover,header .btn.book:hover,.hero .actions .btn.book:not(.ghost):hover{background:#E8B6A0;border-color:#E8B6A0;color:#3A332B}
+}
+@media(prefers-reduced-motion:reduce){.btn.book{transition:none}}
+/* блоки появляются при прокрутке: мягкое проявление с подъёмом, без отскока */
+.rv{opacity:0;translate:0 24px;transition:opacity .75s cubic-bezier(.22,.7,.25,1),translate .75s cubic-bezier(.22,.7,.25,1)!important}
+.rv.tree{translate:none}
+.rv.rv-in{opacity:1;translate:0 0}
+.rv.tree.rv-in{translate:none}
+button.btn.book{font:400 16px/1.6 'Manrope',system-ui,sans-serif}
+@media(max-width:560px){footer nav.f-col ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}}
+/* переключатель языка */
+.lang{display:flex;gap:2px;margin-right:6px}
+.lang a{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;opacity:.62;transition:opacity .2s,background-color .2s}
+.lang a:hover{opacity:1}
+.lang a[aria-current]{opacity:1;background:var(--sand2)}
+header:not(.solid) .lang a{color:#FFFDF7}
+header:not(.solid) .lang a[aria-current]{background:rgb(255 253 247/.18)}
+/* шапка шире: имя стоит на одной линии с заголовком в блоке «Анна Лавренчук» (64px от края макета 1440) */
+@media(min-width:961px){header{padding-inline:41px}header .bar{max-width:1358px}}
+/* скрытие шапки при прокрутке вниз */
+header{transition:transform .4s cubic-bezier(.25,.8,.25,1)}
+header.hide{transform:translateY(calc(-100% - 12px))}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><b>Anna Lavrenchuk</b><span>accompagnement · hypnose ericksonienne</span></a>
+    <nav class="menu" aria-label="Rubriques">
+      <a href="#services">Accompagnement</a>
+      <a href="#method">Méthode</a>
+      <a href="#about">À propos</a>
+      <a href="#prices">Tarifs</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="right">
+      <nav class="lang" aria-label="Langue du site"><a href="../" lang="ru" hreflang="ru">RU</a><a href="./" lang="fr" aria-current="page">FR</a></nav>
+      <a class="btn book" href="#contact">Rendez-vous</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sheet">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="mb-a" d="M4 8h16"/><path id="mb-b" d="M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="sheet" id="sheet" aria-label="Menu">
+    <a href="#services">Accompagnement</a>
+    <a href="#method">Méthode</a>
+    <a href="#about">À propos</a>
+    <a href="#prices">Tarifs</a>
+    <a href="#faq">Questions</a>
+    <a class="btn book" href="#contact">Prendre rendez-vous</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <img class="hero-bg" src="../img/anna-hero.jpg" alt="Anna Lavrenchuk lisant dans un fauteuil près de la fenêtre" width="2000" height="1024">
+    <div class="wrap"><div class="text">
+      <h1 id="h1">Accompagnement psychologique et hypnose ericksonienne</h1>
+      <p class="lead">Un accompagnement sur mesure pour la perte de poids, l'alimentation et l'estime de soi par l'hypnose.</p>
+      <div class="actions">
+        <a class="btn book" href="#contact">Prendre rendez-vous</a>
+        <a class="btn ghost" href="#method">Comment ça se passe</a>
+      </div>
+    </div></div>
+    <div class="strip"><div class="wrap">
+      <ul class="facts" aria-label="Le format en bref">
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>60 minutes · 50 €</li>
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>En ligne partout · présentiel à Audierne</li>
+        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pratique déclarée en France</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section id="services" class="grove" aria-labelledby="h-svc">
+    <h2 id="h-svc" class="sr">Mes accompagnements</h2>
+    <div class="stage">
+<svg class="tree t-d" viewBox="0 0 440 800" style="--x:500;--y:90;--w:440;--h:800" fill="none" aria-hidden="true">
+<path d="M70 782C170 768.667 270 768.667 370 782" stroke-width="6" stroke-linecap="round" stroke="#E8D5B5"/>
+<path d="M150 780C190 766 202 735 204 690C209 540 208 300 216 58C218.667 50 221.333 50 224 58C232 300 231 540 236 690C238 735 250 766 290 780C262 776 242 778 232 790C226 778 214 778 208 790C198 778 178 776 150 780Z" fill="#9A735A"/>
+<g data-b="0">
+<path d="M215 310C200 220 130 150 28 122" stroke-width="11" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M215 310C200 220 130 150 28 122" pathLength="1" stroke-width="6.05"/>
+<path d="M219 150C208 108 182 84 146 74" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path d="M216 346C194 312 152 294 110 290" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:220.0px 58.0px" d="M220 58C203 44 203 20 220 6C237 20 237 44 220 58Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:146.0px 74.0001px" d="M146 74.0001C127.456 83.007 107.517 73.7094 102.497 53.7144C121.041 44.7075 140.98 54.0051 146 74.0001Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:110.0px 290.0px" d="M110 290C93.3019 302.09 72.0515 296.396 63.6356 277.577C80.3338 265.486 101.584 271.18 110 290Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:154.0px 193.0px" d="M154 193C142.444 210.072 120.528 211.989 106.183 197.183C117.739 180.111 139.655 178.194 154 193Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:192.0px 100.0px" d="M192 100C174.928 88.444 173.01 66.5277 187.817 52.1826C204.889 63.7387 206.806 85.655 192 100Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:171.0px 306.0px" d="M171 306C153.928 294.444 152.01 272.528 166.817 258.183C183.889 269.739 185.806 291.655 171 306Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:154.0px 193.0px" d="M154 193C139.194 178.655 141.111 156.739 158.183 145.183C172.99 159.528 171.072 181.444 154 193Z" fill="#C9E8D8"/>
+</g>
+<g data-b="1">
+<path d="M225 430C240 340 310 270 412 242" stroke-width="11" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M225 430C240 340 310 270 412 242" pathLength="1" stroke-width="6.05"/>
+<path d="M221 150C232 108 258 84 294 74" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path d="M224 226C246 192 288 174 330 170" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:294.0px 74.0px" d="M294 74C299.02 54.005 318.959 44.7074 337.503 53.7143C332.483 73.7093 312.544 83.0069 294 74Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:330.0px 170.0px" d="M330 170C338.416 151.181 359.666 145.487 376.364 157.577C367.949 176.396 346.698 182.09 330 170Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:286.0px 313.0px" d="M286 313C300.345 298.194 322.261 300.111 333.817 317.183C319.472 331.989 297.556 330.072 286 313Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:269.0px 186.0px" d="M269 186C254.194 171.655 256.111 149.739 273.183 138.183C287.99 152.528 286.072 174.444 269 186Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:269.0px 476.0px" d="M269 476C254.194 461.655 256.111 439.739 273.183 428.183C287.99 442.528 286.072 464.444 269 476Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:286.0px 313.0px" d="M286 313C268.928 301.444 267.01 279.528 281.817 265.183C298.889 276.739 300.806 298.655 286 313Z" fill="#C9E8D8"/>
+</g>
+<g data-b="2">
+<path d="M215 600C200 510 130 440 28 412" stroke-width="11" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M215 600C200 510 130 440 28 412" pathLength="1" stroke-width="6.05"/>
+<path d="M216 636C194 602 152 584 110 580" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:110.0px 580.0px" d="M110 580C93.3019 592.09 72.0515 586.396 63.6356 567.577C80.3338 555.486 101.584 561.18 110 580Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:154.0px 483.0px" d="M154 483C142.444 500.072 120.528 501.989 106.183 487.183C117.739 470.111 139.655 468.194 154 483Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:171.0px 596.0px" d="M171 596C153.928 584.444 152.01 562.528 166.817 548.183C183.889 559.739 185.806 581.655 171 596Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:154.0px 483.0px" d="M154 483C139.194 468.655 141.111 446.739 158.183 435.183C172.99 449.528 171.072 471.444 154 483Z" fill="#C9E8D8"/>
+</g>
+<g data-b="3">
+<path d="M225 720C240 630 310 560 412 532" stroke-width="11" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M225 720C240 630 310 560 412 532" pathLength="1" stroke-width="6.05"/>
+<path d="M224 516C246 482 288 464 330 460" stroke-width="5" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:330.0px 460.0px" d="M330 460C338.416 441.181 359.666 435.487 376.364 447.577C367.949 466.396 346.698 472.09 330 460Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:286.0px 603.0px" d="M286 603C300.345 588.194 322.261 590.111 333.817 607.183C319.472 621.989 297.556 620.072 286 603Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:286.0px 603.0px" d="M286 603C268.928 591.444 267.01 569.528 281.817 555.183C298.889 566.739 300.806 588.655 286 603Z" fill="#C9E8D8"/>
+</g>
+</svg>
+<svg class="tree t-t" viewBox="0 0 314 950" style="--x:260;--y:30;--w:314;--h:950" fill="none" aria-hidden="true">
+<path d="M50 932C121.333 918.667 192.667 918.667 264 932" stroke-width="5" stroke-linecap="round" stroke="#E8D5B5"/>
+<path d="M96 930C130 918 142 890 144 845C148 650 146 360 153 80C155.667 72 158.333 72 161 80C168 360 166 650 170 845C172 890 184 918 218 930C198 926 182 929 173 939C165 928 149 928 141 939C132 929 116 926 96 930Z" fill="#9A735A"/>
+<g data-b="0">
+<path d="M155 310C145 230 110 160 42 134" stroke-width="9" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M155 310C145 230 110 160 42 134" pathLength="1" stroke-width="4.95"/>
+<path d="M156 150C148 112 128 90 100 80" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path d="M155 402C139 370 116 352 84 346" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:157.0px 76.0px" d="M157 76C143 64 143 44 157 32C171 44 171 64 157 76Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:100.0px 80.0001px" d="M100 80.0001C84.5366 87.1333 68.2231 79.5262 63.7477 63.0954C79.2111 55.9622 95.5247 63.5693 100 80.0001Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:84.0001px 346.0px" d="M84.0001 346C70.0103 355.71 52.6236 351.051 45.3631 335.647C59.3529 325.937 76.7396 330.596 84.0001 346Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:120.0px 202.0px" d="M120 202C107.909 213.992 89.9774 212.423 80.1523 198.514C92.2434 186.522 110.175 188.091 120 202Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:126.0px 364.0px" d="M126 364C112.091 354.175 110.522 336.243 122.514 324.152C136.423 333.977 137.992 351.909 126 364Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:120.0px 202.0px" d="M120 202C110.29 188.01 114.949 170.624 130.353 163.363C140.063 177.353 135.404 194.74 120 202Z" fill="#C9E8D8"/>
+</g>
+<g data-b="1">
+<path d="M159 480C169 400 204 330 272 304" stroke-width="9" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M159 480C169 400 204 330 272 304" pathLength="1" stroke-width="4.95"/>
+<path d="M158 150C166 112 186 90 214 80" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path d="M159 232C175 200 198 182 230 176" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path d="M159 592C175 560 198 542 230 536" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:214.0px 80.0px" d="M214 80C218.475 63.5692 234.789 55.9621 250.252 63.0953C245.777 79.5261 229.463 87.1332 214 80Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:230.0px 176.0px" d="M230 176C237.261 160.596 254.647 155.937 268.637 165.647C261.377 181.051 243.99 185.71 230 176Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:230.0px 536.0px" d="M230 536C237.261 520.596 254.647 515.937 268.637 525.647C261.377 541.051 243.99 545.71 230 536Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:194.0px 372.0px" d="M194 372C203.825 358.091 221.757 356.522 233.848 368.514C224.023 382.423 206.091 383.992 194 372Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:188.0px 194.0px" d="M188 194C176.008 181.909 177.577 163.977 191.486 154.152C203.478 166.243 201.909 184.175 188 194Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:188.0px 554.0px" d="M188 554C176.008 541.909 177.577 523.977 191.486 514.152C203.478 526.243 201.909 544.175 188 554Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:194.0px 372.0px" d="M194 372C178.596 364.739 173.937 347.353 183.647 333.363C199.051 340.624 203.71 358.01 194 372Z" fill="#C9E8D8"/>
+</g>
+<g data-b="2">
+<path d="M155 670C145 590 110 520 42 494" stroke-width="9" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M155 670C145 590 110 520 42 494" pathLength="1" stroke-width="4.95"/>
+<path d="M155 762C139 730 116 712 84 706" stroke-width="4" stroke-linecap="round" stroke="#9A735A"/>
+<path class="leaf dark" style="transform-origin:84.0001px 706.0px" d="M84.0001 706C70.0103 715.71 52.6236 711.051 45.3631 695.647C59.3529 685.937 76.7396 690.596 84.0001 706Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:120.0px 562.0px" d="M120 562C107.909 573.992 89.9774 572.423 80.1523 558.514C92.2434 546.522 110.175 548.091 120 562Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:126.0px 724.0px" d="M126 724C112.091 714.175 110.522 696.243 122.514 684.152C136.423 693.977 137.992 711.909 126 724Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:120.0px 562.0px" d="M120 562C110.29 548.01 114.949 530.624 130.353 523.363C140.063 537.353 135.404 554.74 120 562Z" fill="#C9E8D8"/>
+</g>
+<g data-b="3">
+<path d="M159 830C169 750 204 680 272 654" stroke-width="9" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M159 830C169 750 204 680 272 654" pathLength="1" stroke-width="4.95"/>
+<path class="leaf dark" style="transform-origin:194.0px 722.0px" d="M194 722C203.825 708.091 221.757 706.522 233.848 718.514C224.023 732.423 206.091 733.992 194 722Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:194.0px 722.0px" d="M194 722C178.596 714.739 173.937 697.353 183.647 683.363C199.051 690.624 203.71 708.01 194 722Z" fill="#C9E8D8"/>
+</g>
+</svg>
+<svg class="tree t-p" viewBox="0 0 110 930" style="--x:0;--y:20;--w:110;--h:930" fill="none" aria-hidden="true">
+<path d="M0 912C26.6667 902.667 62.6667 902.667 108 912" stroke-width="5" stroke-linecap="round" stroke="#E8D5B5"/>
+<path d="M2 910C18 900 20 870 21 830C24 620 23 300 27 50C28.3333 43.3333 29.6667 43.3333 31 50C35 300 34 620 38 830C39 870 46 900 70 910C54 906 44 909 38 919C33 908 25 908 20 919C16 910 10 907 2 910Z" fill="#9A735A"/>
+<g data-b="0">
+<path d="M28 170C34 122 52 90 82 64" stroke-width="6" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M28 170C34 122 52 90 82 64" pathLength="1" stroke-width="3.3"/>
+<path class="leaf dark" style="transform-origin:29.0001px 46.0px" d="M29.0001 46C14.0001 32 15.0001 14 29.0001 2C43.0001 14 44.0001 32 29.0001 46Z" fill="#A8D8C0"/>
+<path class="leaf dark" style="transform-origin:30.0px 238.0px" d="M30 238C34 216 50 204 72 206C68 228 52 240 30 238Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:28.0px 112.0px" d="M28 112C12 108 2 94 2 76C20 80 28 94 28 112Z" fill="#C9E8D8"/>
+</g>
+<g data-b="1">
+<path d="M29 407C35 359 52 327 82 301" stroke-width="7" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M29 407C35 359 52 327 82 301" pathLength="1" stroke-width="3.85"/>
+<path class="leaf dark" style="transform-origin:28.0px 460.0px" d="M28 460C24 438 10 426 0 428C0 450 10 462 28 460Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:29.0px 300.0px" d="M29 300C13 296 3 282 3 264C21 268 29 282 29 300Z" fill="#C9E8D8"/>
+<path class="leaf light" style="transform-origin:30.0px 454.0px" d="M30 454C34 434 48 422 68 424C64 444 50 456 30 454Z" fill="#C9E8D8"/>
+</g>
+<g data-b="2">
+<path d="M29 619C35 571 52 539 82 513" stroke-width="7" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M29 619C35 571 52 539 82 513" pathLength="1" stroke-width="3.85"/>
+<path class="leaf dark" style="transform-origin:31.0px 676.0px" d="M31 676C35 654 51 642 73 644C69 666 53 678 31 676Z" fill="#A8D8C0"/>
+<path class="leaf light" style="transform-origin:29.0px 580.0px" d="M29 580C13 576 3 562 3 544C21 548 29 562 29 580Z" fill="#C9E8D8"/>
+</g>
+<g data-b="3">
+<path d="M29 831C35 783 52 751 82 725" stroke-width="8" stroke-linecap="round" stroke="#9A735A"/>
+<path class="sap" d="M29 831C35 783 52 751 82 725" pathLength="1" stroke-width="4.4"/>
+</g>
+</svg>
+      <ul>
+        <li class="node left" data-i="0" tabindex="0" style="--dx:100;--dy:180;--tx:24;--ty:140;--px:58;--py:60">
+          <span class="ico" aria-hidden="true" style="background:#C9E8D8;color:#3A332B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10z"/><path d="M12 13v5"/></svg></span>
+          <div class="txt">
+            <h3><span class="long">Hypnose ericksonienne et gestion du poids</span><span class="short">Hypnose ericksonienne et gestion du poids</span></h3>
+            <p><span class="long">Accompagnement vers une perte de poids durable et sans privation rigide, en agissant sur les automatismes alimentaires, la réduction ou l'arrêt de l'attrait pour le sucre et le regain de motivation pour l'activité physique.</span><span class="short">Une perte de poids durable sans privation : nouvelles habitudes alimentaires, moins d'attrait pour le sucre, envie de bouger.</span></p>
+          </div>
+        </li>
+        <li class="node right" data-i="1" tabindex="0" style="--dx:880;--dy:300;--tx:508;--ty:310;--px:58;--py:297">
+          <span class="ico" aria-hidden="true" style="background:#E8D5B5;color:#B56C4E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M5 21h14"/><path d="M12 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" transform="translate(0 2)"/></svg></span>
+          <div class="txt">
+            <h3><span class="long">Estime de soi et liberté intérieure</span><span class="short">Estime de soi et liberté intérieure</span></h3>
+            <p><span class="long">Travail en profondeur sur la confiance en soi et la diminution de la dépendance au regard des autres, afin de retrouver une posture personnelle stable et sereine.</span><span class="short">Retrouver confiance en soi, moins dépendre du regard des autres et s'appuyer sur ses propres envies.</span></p>
+          </div>
+        </li>
+        <li class="node left" data-i="2" tabindex="0" style="--dx:100;--dy:470;--tx:24;--ty:500;--px:58;--py:509">
+          <span class="ico" aria-hidden="true" style="background:#F2D3C4;color:#B56C4E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <div class="txt">
+            <h3><span class="long">Accompagnement émotionnel et soutien</span><span class="short">Accompagnement émotionnel et soutien</span></h3>
+            <p><span class="long">Écoute et guidance lors de périodes de transition, de décisions complexes, de conflits intérieurs, d'un deuil ou de difficultés dans le couple, ainsi qu'un travail sur la définition d'objectifs.</span><span class="short">Deuil, conflits intérieurs, difficultés de couple, objectifs et décisions en période d'incertitude.</span></p>
+          </div>
+        </li>
+        <li class="node right" data-i="3" tabindex="0" style="--dx:880;--dy:590;--tx:508;--ty:660;--px:58;--py:721">
+          <span class="ico" aria-hidden="true" style="background:#A8D8C0;color:#3A332B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+          <div class="txt">
+            <h3><span class="long">Une double approche</span><span class="short">Une double approche</span></h3>
+            <p><span class="long">L'alliance de l'entretien psychologique et de l'hypnose ericksonienne permet d'aborder chaque situation à la fois sur le plan conscient et au niveau des ressources inconscientes.</span><span class="short">L'entretien et l'hypnose réunis pour des changements naturels et durables.</span></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="method" class="method band" aria-label="La méthode">
+    <div class="wrap grid">
+      <article class="mcard">
+        <h2>Comment se déroule la séance</h2>
+        <p>Au début, nous échangeons autour de votre demande et définissons ensemble le cadre de travail. Ensuite, vous vous installez confortablement, vous vous détendez et vous suivez la voix de l'hypnopraticien. Vous gardez le contrôle, votre conscience et le lien avec ce qui se passe. Vous visualisez des images, vous ressentez des sensations apaisantes et vous explorez de nouvelles pistes à votre rythme. À la fin, vous revenez tranquillement à votre état habituel avec un sentiment de clarté et de légèreté.</p>
+      </article>
+      <article class="mcard">
+        <h2>Sur quoi repose la méthode</h2>
+        <p>La méthode agit grâce à une relaxation profonde du corps et de l'esprit. Lorsque les tensions s'apaisent, votre esprit s'ouvre naturellement à de nouvelles idées, fait évoluer certains automatismes et s'appuie sur vos propres ressources intérieures.</p>
+        <a class="btn book ghost" href="#contact" style="align-self:flex-start;margin-top:auto">Prendre rendez-vous</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="anna" aria-labelledby="h-about">
+    <picture>
+      <source media="(max-width:699px)" srcset="img/about-p.jpg" width="780" height="1040">
+      <source media="(max-width:1099px)" srcset="img/about-t.jpg" width="1668" height="1560">
+      <img src="../img/about-d.jpg" alt="Anna Lavrenchuk à son bureau dans un cabinet lumineux" width="2160" height="1308" loading="lazy">
+    </picture>
+    <div class="panel">
+      <h2 id="h-about">Anna Lavrenchuk</h2>
+      <ul class="tags"><li>Supervision</li><li>SIRET</li><li>Assurance RC Pro</li></ul>
+      <p>Accompagnement psychologique et hypnose ericksonienne. Diplôme français d'hypnopraticien (approche ericksonienne) et formations spécialisées en hypnose. Pratique déclarée en France avec supervision régulière auprès d'une psychothérapeute.</p>
+      <div class="scans">
+        <button type="button" class="scan" data-i="0" aria-label="Ouvrir : Diplôme HSE, Moscou"><span class="sheet-img"><img src="../img/diploma-hse-thumb.jpg" alt="" width="800" height="539" loading="lazy"></span><span>Diplôme HSE, Moscou</span></button>
+        <button type="button" class="scan" data-i="1" aria-label="Ouvrir : Certificat d'hypnopraticien"><span class="sheet-img"><img src="../img/cert-hypnose-thumb.jpg" alt="" width="800" height="563" loading="lazy"></span><span>Certificat d'hypnopraticien</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="prices band" aria-labelledby="h-price">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-price">Formats et tarifs</h2>
+        <p class="muted">En visioconférence, où que vous soyez, ou en présentiel à Audierne, en France — sur rendez-vous.</p>
+      </div>
+      <div class="cards">
+        <article class="price main">
+          <h3>Séance en ligne</h3>
+          <span class="muted" style="font-size:15px">Hypnose ou accompagnement psychologique</span>
+          <span class="sum">50 €</span>
+          <div class="meta"><span>60 minutes</span><span>en visioconférence</span></div>
+          <p>Adaptée à la francophonie, où que vous soyez. Les séances ont lieu en visioconférence, depuis un endroit calme où vous vous sentez à l'aise.</p>
+          <a class="btn book" href="#contact">Prendre rendez-vous</a>
+        </article>
+        <article class="price">
+          <h3>Séance en présentiel</h3>
+          <span class="muted" style="font-size:15px">Sur rendez-vous</span>
+          <span class="sum">50 €</span>
+          <div class="meta"><span>60 minutes</span><span>Audierne, 29770, France</span></div>
+          <p>Selon les disponibilités et l'organisation convenue ensemble.</p>
+          <a class="btn ghost" href="#contact">Convenir d'un rendez-vous</a>
+        </article>
+      </div>
+      <div class="count">
+        <h3>Nombre et rythme des séances</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p>Le nombre de séances dépend de votre demande : pour la majorité des objectifs, 2 à 3 séances suffisent, et une seule séance peut parfois suffire.</p>
+          <p>Vous pouvez commencer par une première rencontre pour clarifier votre besoin et découvrir la méthode, puis poursuivre à un rythme adapté — par exemple pour faire évoluer vos habitudes alimentaires, réduire l'attrait pour le sucre, renforcer votre motivation sportive ou développer votre confiance en vous.</p>
+          <p>Les séances d'hypnose peuvent également être envisagées pour d'autres demandes individuelles : n'hésitez pas à me contacter pour préciser votre besoin avant la séance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap band faq" aria-labelledby="h-faq">
+    <div>
+      <h2 id="h-faq">Questions fréquentes</h2>
+      <p class="muted" style="margin-top:16px">Pas trouvé la réponse ? <a href="#contact">Écrivez-moi</a>.</p>
+    </div>
+    <div>
+      <details open><summary>Est-ce que je garde le contrôle pendant l'hypnose ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Oui, tout à fait. Pendant une séance d'hypnose ericksonienne, vous gardez le contrôle, votre conscience et le lien avec ce qui se passe. C'est un état de relaxation profonde et apaisante, proche de la rêverie ou de l'absorption dans un bon livre : vous entendez ma voix, vous pouvez parler et ouvrir les yeux à tout moment si vous le souhaitez.</p></details>
+      <details><summary>Combien de séances sont nécessaires ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Le nombre de séances dépend de votre demande. Pour la majorité des objectifs (réduction de l'attrait pour le sucre, évolution des habitudes alimentaires, motivation pour le sport ou clarification d'une décision difficile), 2 à 3 séances suffisent, et une seule séance peut parfois suffire.</p></details>
+      <details><summary>L'hypnose en ligne est-elle aussi efficace qu'en présentiel ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Oui. L'essentiel repose sur votre confort, un environnement calme et une bonne qualité sonore. Chez soi, dans un fauteuil familier, il est souvent encore plus facile de se détendre. L'efficacité d'une séance en visioconférence est équivalente à celle d'une séance en présentiel.</p></details>
+      <details><summary>Comment préparer une séance en ligne ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Installez-vous dans un endroit calme où vous ne serez pas dérangé pendant 60 minutes. Prévoyez une connexion internet stable, un fauteuil confortable permettant de reposer la tête et le dos, ainsi que des écouteurs pour plus de confort d'écoute.</p></details>
+      <details><summary>Comment reporter ou annuler un rendez-vous ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>En cas d'imprévu, merci de me prévenir au moins 24 heures à l'avance par SMS, WhatsApp ou e-mail — nous trouverons ensemble un autre moment.</p></details>
+      <details><summary>Les séances remplacent-elles une consultation médicale ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Non. L'accompagnement psychologique et l'hypnose portent sur les habitudes, la motivation, les émotions et les projets de vie, mais ne constituent ni un acte médical, ni un diagnostic, ni un traitement. Pour toute question médicale, il est important de consulter un médecin.</p></details>
+      <details><summary>Existe-t-il des contre-indications à l'hypnose ?<i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Oui. Dans certains cas, les séances ne sont pas proposées ou nécessitent l'accord préalable de votre médecin ou psychiatre : états psychotiques aigus, troubles psychiques sévères en phase aiguë, troubles cognitifs importants, état d'ivresse ou sous l'effet de substances, ainsi que toute situation nécessitant avant tout une prise en charge médicale ou psychiatrique spécialisée. Si vous prenez un traitement lourd ou êtes suivi(e) par un médecin, merci de me le signaler avant de commencer.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap" aria-labelledby="h-contact" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="contact">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <h2 id="h-contact">Contact et prise de rendez-vous</h2>
+        <p class="muted">Écrivez-moi ou appelez-moi pour fixer un horaire.</p>
+        <ul class="ways">
+          <li><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small>Téléphone / SMS / WhatsApp</small><a href="tel:+33749753710">+33 7 49 75 37 10</a></span></li>
+          <li><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></i><span><small>E-mail</small><a href="mailto:Anna.Lavrenchuk7@gmail.com">Anna.Lavrenchuk7@gmail.com</a></span></li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/33749753710" style="align-self:flex-start">Écrire sur WhatsApp</a>
+      </div>
+      <form id="form" novalidate>
+        <label>Nom<input id="f-name" name="name" autocomplete="name" required></label>
+        <label>Téléphone, WhatsApp ou e-mail<input id="f-contact" name="contact" required></label>
+        <div class="field">
+          <span id="f-format-label">Format</span>
+          <div class="dd" id="dd">
+            <button type="button" class="dd-btn" id="f-format" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="f-format-label"><span id="dd-value">Séance en ligne</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <ul class="dd-list" id="dd-list" role="listbox" aria-labelledby="f-format-label">
+              <li role="option" id="dd-0" aria-selected="true" data-value="Séance en ligne"><span><b>Séance en ligne</b><small>en visioconférence · 60 minutes · 50 €</small></span></li>
+              <li role="option" id="dd-1" aria-selected="false" data-value="Séance à Audierne"><span><b>Séance à Audierne</b><small>sur rendez-vous · 60 minutes · 50 €</small></span></li>
+            </ul>
+            <input type="hidden" name="format" id="dd-input" value="Séance en ligne">
+          </div>
+        </div>
+        <label>Votre demande<textarea id="f-msg" name="message" maxlength="500" aria-describedby="f-count"></textarea><small class="count-chars" id="f-count">0 / 500</small></label>
+        <label class="check"><input id="f-ok" type="checkbox" required><span>J'accepte le traitement de mes données personnelles conformément à la politique de confidentialité (RGPD)</span></label>
+        <button class="btn book" type="submit">Prendre rendez-vous</button>
+        <p class="sent" id="sent" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#top"><b>Anna Lavrenchuk</b></a>
+        <p>Accompagnement psychologique et hypnose ericksonienne.</p>
+        <a class="btn book" href="#contact">Prendre rendez-vous</a>
+      </div>
+      <nav class="f-col" aria-labelledby="f-h-nav">
+        <h2 id="f-h-nav">Rubriques</h2>
+        <ul>
+          <li><a href="#services">Accompagnement</a></li>
+          <li><a href="#method">Méthode</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#prices">Tarifs</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <div class="f-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+33749753710">+33 7 49 75 37 10</a></li>
+          <li><a href="mailto:Anna.Lavrenchuk7@gmail.com">Anna.Lavrenchuk7@gmail.com</a></li>
+          <li>Audierne, 29770, France</li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h2>Statut légal</h2>
+        <dl>
+          <div><dt>Statut</dt><dd>Entrepreneur Individuel (EI)</dd></div>
+          <div><dt>SIRET</dt><dd>10520101600018</dd></div>
+          <div><dt>Assurance RC Pro</dt><dd>Medinat assurance, contrat n° HXFRME100001443</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="f-notes">
+      <div>
+        <h3>Médiation de la consommation</h3>
+        <p>Conformément aux articles L.616-1 et R.616-1 du Code de la consommation, tout client a le droit de recourir gratuitement à un médiateur de la consommation : Société Médiation Professionnelle (SMP), site internet : <a href="https://www.mediateur-consommation-smp.fr/">mediateur-consommation-smp.fr</a>.</p>
+      </div>
+      <div>
+        <h3>Avertissement</h3>
+        <p>L'accompagnement psychologique et l'hypnose ericksonienne relèvent du domaine du bien-être et de l'accompagnement personnel. Ils ne constituent en aucun cas un acte médical, un diagnostic ou un traitement, et ne se substituent pas à un suivi médical ou psychologique réglementé.</p>
+      </div>
+    </div>
+    <div class="f-bar">
+      <p>© 2026 Anna Lavrenchuk</p>
+      <div class="links"><a href="#top">Mentions légales</a><a href="#top">Politique de confidentialité (RGPD)</a></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="v-top"><h2 id="v-title"></h2><button type="button" class="v-btn" id="v-close" aria-label="Fermer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="v-mid"><button type="button" class="v-btn" id="v-prev" aria-label="Document précédent"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-8 8 8 8"/></svg></button><img class="v-img" id="v-img" src="../img/diploma-hse.jpg" alt=""><button type="button" class="v-btn" id="v-next" aria-label="Document suivant"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l8 8-8 8"/></svg></button></div>
+  <div class="v-bottom"><div class="v-thumbs"><button type="button" class="v-thumb" data-i="0" aria-label="Diplôme HSE, Moscou"><img src="../img/diploma-hse.jpg" alt="" loading="lazy"></button><button type="button" class="v-thumb" data-i="1" aria-label="Certificat d'hypnopraticien"><img src="../img/cert-hypnose.jpg" alt="" loading="lazy"></button></div><span class="v-count" id="v-count" aria-live="polite"></span></div>
+</dialog>
+
+<script>
+{
+  // вопросы появляются по очереди, когда доходят до экрана
+  const items = [...document.querySelectorAll('.faq details')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    items.forEach(d => d.classList.add('wait'));
+    const io = new IntersectionObserver((entries) => {
+      entries.filter(en => en.isIntersecting).forEach((en, n) => {
+        const d = en.target; io.unobserve(d);
+        d.style.transitionDelay = `${n * 90}ms`;
+        d.classList.add('in');
+        setTimeout(() => { d.classList.remove('wait', 'in'); d.style.transitionDelay = ''; }, 700 + n * 90);
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    items.forEach(d => io.observe(d));
+  }
+}
+{
+  // стрелка вопроса плавно перегибается из «вниз» в «вверх» (без поворота), пружиной с текущего положения
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const d of document.querySelectorAll('.faq details')) {
+    const path = d.querySelector('summary i path');
+    let x = d.open ? 1 : 0, v = 0, raf = 0, last = 0;
+    const draw = () => path.setAttribute('d', `M6 ${(9 + 6 * x).toFixed(2)}L12 ${(15 - 6 * x).toFixed(2)}L18 ${(9 + 6 * x).toFixed(2)}`);
+    const step = (now) => {
+      const goal = d.open && !d.dataset.closing ? 1 : 0;
+      let dt = Math.min((now - last) / 1000, .032); last = now;
+      v += (260 * (goal - x) - 32.3 * v) * dt; x += v * dt; /* критическое затухание: без отскока */
+      if (Math.abs(goal - x) < .002 && Math.abs(v) < .02) { x = goal; v = 0; raf = 0; draw(); return; }
+      draw(); raf = requestAnimationFrame(step);
+    };
+    const kick = () => {
+      if (calm.matches) { x = d.open ? 1 : 0; draw(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    d.addEventListener('toggle', kick);
+    draw();
+    // ответ раскрывается и сворачивается по высоте, с текущего положения и без отскока
+    const sum = d.querySelector('summary'), text = d.querySelector('p');
+    let anim = null;
+    const animateTo = (opening) => {
+      if (calm.matches) { d.open = opening; return; }
+      const from = d.offsetHeight;
+      anim?.cancel(); anim = null;
+      if (opening) { delete d.dataset.closing; d.open = true; } else d.dataset.closing = '1';
+      kick();
+      const cs = getComputedStyle(d);
+      const shut = sum.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      const to = opening ? d.offsetHeight : shut;
+      const timing = { duration: 380, easing: 'cubic-bezier(.25,.8,.25,1)' };
+      d.style.overflow = 'hidden';
+      anim = d.animate({ height: [from + 'px', to + 'px'] }, timing);
+      const fade = text.animate({ opacity: opening ? [0, 1] : [1, 0], transform: opening ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-6px)'] }, { ...timing, fill: 'forwards' });
+      const mine = anim;
+      anim.onfinish = () => {
+        if (mine !== anim) return;
+        if (!opening) { d.open = false; delete d.dataset.closing; }
+        d.style.overflow = ''; fade.cancel(); anim = null;
+      };
+      anim.oncancel = () => fade.cancel();
+    };
+    d.setOpen = animateTo;
+    sum.addEventListener('click', (e) => {
+      e.preventDefault();
+      const opening = !d.open || !!d.dataset.closing;
+      // раскрыт всегда только один ответ
+      if (opening) for (const o of d.parentNode.querySelectorAll('details[open]')) if (o !== d && !o.dataset.closing) o.setOpen(false);
+      animateTo(opening);
+    });
+  }
+}
+{
+  const dd = document.getElementById('dd');
+  const btn = document.getElementById('f-format');
+  const opts = [...dd.querySelectorAll('[role="option"]')];
+  let at = 0;
+  const isOpen = () => dd.classList.contains('open');
+  const mark = (i) => {
+    at = (i + opts.length) % opts.length;
+    opts.forEach((o, n) => o.classList.toggle('at', n === at));
+    if (isOpen()) btn.setAttribute('aria-activedescendant', opts[at].id);
+  };
+  const setOpen = (open) => {
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) mark(opts.findIndex(o => o.getAttribute('aria-selected') === 'true'));
+    else { btn.removeAttribute('aria-activedescendant'); opts.forEach(o => o.classList.remove('at')); }
+  };
+  const pick = (i) => {
+    opts.forEach((o, n) => o.setAttribute('aria-selected', String(n === i)));
+    document.getElementById('dd-value').textContent = opts[i].dataset.value;
+    document.getElementById('dd-input').value = opts[i].dataset.value;
+    setOpen(false);
+  };
+  btn.addEventListener('click', () => setOpen(!isOpen()));
+  opts.forEach((o, i) => {
+    o.addEventListener('pointermove', () => mark(i));
+    o.addEventListener('click', () => { pick(i); btn.focus(); });
+  });
+  btn.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (!isOpen()) {
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); setOpen(true); }
+      return;
+    }
+    if (k === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
+    else if (k === 'Home') { e.preventDefault(); mark(0); }
+    else if (k === 'End') { e.preventDefault(); mark(opts.length - 1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(at); }
+    else if (k === 'Escape') { e.preventDefault(); setOpen(false); }
+    else if (k === 'Tab') setOpen(false);
+  });
+  document.addEventListener('pointerdown', (e) => { if (isOpen() && !dd.contains(e.target)) setOpen(false); });
+}
+{
+  // дерево: ветка и листья оживают при наведении на текст или значок
+  const nodes = [...document.querySelectorAll('.node')];
+  const branches = [...document.querySelectorAll('.tree [data-b]')];
+  const leaves = [...document.querySelectorAll('.tree .leaf')].map((el, n) => ({ el, b: +el.parentNode.dataset.b, amp: 0, phase: n * 1.7 }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1, raf = 0, last = 0;
+  const frame = (now) => {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    let moving = false;
+    for (const l of leaves) {
+      const goal = active < 0 || calm.matches ? 0 : l.b === active ? 1 : .22;
+      l.amp += (goal - l.amp) * (1 - Math.exp(-dt * 5));
+      if (goal === 0 && l.amp < .004) { l.amp = 0; l.el.style.transform = ''; continue; }
+      moving = true;
+      const a = Math.sin(now / 1000 * 5.2 + l.phase) * 11 * l.amp;
+      l.el.style.transform = `rotate(${a.toFixed(2)}deg) scale(${(1 + .2 * Math.max(0, l.amp - .22)).toFixed(3)})`;
+    }
+    raf = moving ? requestAnimationFrame(frame) : 0;
+  };
+  const set = (i) => {
+    active = i;
+    nodes.forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+    branches.forEach(g => g.classList.toggle('on', +g.dataset.b === i));
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  };
+  // дерево оживает при прокрутке на любой ширине; наведение мыши и Tab временно главнее
+  let held = -1, scrolled = -1, queued = false;
+  const apply = () => { const i = held >= 0 ? held : scrolled; if (i !== active) set(i); };
+  const hold = (i) => { held = i; apply(); };
+  for (const n of nodes) {
+    const i = +n.dataset.i;
+    // реагируют именно текст и значок
+    for (const part of n.children) {
+      part.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') hold(i); });
+    }
+    n.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hold(-1); });
+    n.addEventListener('focus', () => { if (n.matches(':focus-visible')) hold(i); });
+    n.addEventListener('blur', () => hold(-1));
+  }
+  const track = () => {
+    queued = false;
+    const line = innerHeight * .55; // уровень, на котором плашка включается
+    let i = -1;
+    for (const n of nodes) if (n.getBoundingClientRect().top <= line) i = +n.dataset.i;
+    // последняя плашка гаснет, когда уходит выше уровня
+    if (nodes[nodes.length - 1].getBoundingClientRect().bottom < line - 80) i = -1;
+    scrolled = i; apply();
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(track); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  queue();
+}
+{
+  const hd = document.querySelector('header');
+  const btn = document.getElementById('menu-btn');
+  const sheet = document.getElementById('sheet');
+  // шапка прячется при прокрутке вниз и возвращается при прокрутке вверх
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY, open = sheet.classList.contains('open');
+    hd.classList.toggle('solid', y > 40 || open);
+    if (open || y < 120 || y < lastY - 4) hd.classList.remove('hide');
+    else if (y > lastY + 4) hd.classList.add('hide');
+    if (Math.abs(y - lastY) > 4) lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  hd.addEventListener('focusin', () => hd.classList.remove('hide'));
+
+  const setOpen = (open) => {
+    sheet.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.getElementById('mb-a').setAttribute('d', open ? 'M6 6l12 12' : 'M4 8h16');
+    document.getElementById('mb-b').setAttribute('d', open ? 'M6 18L18 6' : 'M4 16h16');
+    onScroll();
+    if (open) sheet.querySelector('a').focus();
+  };
+  btn.addEventListener('click', () => setOpen(!sheet.classList.contains('open')));
+  for (const a of sheet.querySelectorAll('a')) a.addEventListener('click', () => setOpen(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (sheet.classList.contains('open') && !sheet.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+
+  // текущий раздел в меню
+  const links = [...document.querySelectorAll('nav.menu a, .sheet a[href^="#"]:not(.btn)')];
+  const secs = [...new Set(links.map(l => l.getAttribute('href')))].map(h => document.querySelector(h)).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const id = '#' + en.target.id;
+      for (const l of links) {
+        if (l.getAttribute('href') === id) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      }
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const s of secs) spy.observe(s);
+  const top = new IntersectionObserver(([en]) => { if (en.isIntersecting) for (const l of links) l.removeAttribute('aria-current'); }, { rootMargin: '0px 0px -60% 0px' });
+  top.observe(document.querySelector('.hero'));
+}
+{
+  const docs = [
+    { src: '../img/diploma-hse.jpg', title: 'Diplôme HSE, Moscou', alt: 'Diplôme de reconversion professionnelle de l’Université HSE (Moscou)' },
+    { src: '../img/cert-hypnose.jpg', title: 'Certificat d’hypnopraticien', alt: 'Certificat Institut Neolys « Praticien en hypnose ericksonienne »' },
+  ];
+  const v = document.getElementById('viewer');
+  const thumbs = [...v.querySelectorAll('.v-thumb')];
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + docs.length) % docs.length;
+    const img = document.getElementById('v-img');
+    img.src = docs[cur].src; img.alt = docs[cur].alt;
+    document.getElementById('v-title').textContent = docs[cur].title;
+    document.getElementById('v-count').textContent = `${cur + 1} sur ${docs.length}`;
+    thumbs.forEach((t, n) => n === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  };
+  const open = (i) => { show(i); v.showModal(); document.documentElement.style.overflow = 'hidden'; };
+  for (const b of document.querySelectorAll('.scan')) b.addEventListener('click', () => open(+b.dataset.i));
+  for (const t of thumbs) t.addEventListener('click', () => show(+t.dataset.i));
+  document.getElementById('v-prev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('v-next').addEventListener('click', () => show(cur + 1));
+  document.getElementById('v-close').addEventListener('click', () => v.close());
+  v.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  v.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  let x0 = null;
+  v.addEventListener('pointerdown', (e) => { x0 = e.target.id === 'v-img' ? e.clientX : null; });
+  v.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) show(cur + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+}
+{
+  const msg = document.getElementById('f-msg');
+  const count = () => { document.getElementById('f-count').textContent = `${msg.value.length} / ${msg.maxLength}`; };
+  msg.addEventListener('input', count); count();
+  const form = document.getElementById('form');
+  const sent = document.getElementById('sent');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name');
+    const contact = document.getElementById('f-contact');
+    const ok = document.getElementById('f-ok');
+    sent.classList.add('on');
+    if (!name.value.trim() || !contact.value.trim()) {
+      sent.textContent = 'Indiquez votre nom et un moyen de contact.';
+      (name.value.trim() ? contact : name).focus();
+      return;
+    }
+    if (!ok.checked) { sent.textContent = 'Merci d’accepter le traitement des données.'; ok.focus(); return; }
+    sent.textContent = 'Version de démonstration : la demande n’a pas été envoyée. Merci de me contacter par téléphone, WhatsApp ou e-mail.';
+  });
+}
+{
+  // остальные блоки страницы проявляются, когда доходят до экрана
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const items = [...document.querySelectorAll('.grove .tree, .grove .node, .method .mcard, .anna .panel > *, .prices .head, .prices .price, .prices .count, .faq > div:first-child, .contact > *, footer .wrap > div')];
+    const io = new IntersectionObserver((entries) => {
+      entries.filter(en => en.isIntersecting).forEach((en, n) => {
+        const el = en.target, delay = Math.min(n, 5) * 100;
+        io.unobserve(el);
+        setTimeout(() => {
+          el.classList.add('rv-in');
+          // после появления классы убираются, чтобы не мешать наведению и спискам
+          setTimeout(() => el.classList.remove('rv', 'rv-in'), 850);
+        }, delay);
+      });
+    }, { rootMargin: '0px 0px -20% 0px' }); // блок появляется, поднявшись на 20% экрана
+    for (const el of items) { el.classList.add('rv'); io.observe(el); }
+    // в самом низу страницы дальше листать некуда: показываем всё, что осталось
+    addEventListener('scroll', () => {
+      if (scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
+      for (const el of items) if (el.classList.contains('rv') && el.getClientRects().length) { io.unobserve(el); el.classList.add('rv-in'); setTimeout(() => el.classList.remove('rv', 'rv-in'), 850); }
+    }, { passive: true });
+  }
+}
+</script>
+</body>
+</html>
