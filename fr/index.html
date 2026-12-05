@@ -269,32 +269,39 @@ footer ul,footer dl,footer dd{list-style:none;margin:0;padding:0}
 .panel h2{font-size:clamp(32px,9.7vw,38px)}
 .scans{gap:14px}.scan{font-size:12px}.scan .sheet-img{aspect-ratio:164/112;border-radius:4px}
 }
-/* просмотр документа */
-.viewer{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#17110C;color:#FBF7EE}
-.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:32px;padding:36px 36px 32px;animation:vin .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes vin{from{opacity:0;transform:scale(.98)}}
-.viewer::backdrop{background:#17110C}
-.v-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
-.v-top h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,36px);line-height:1.2;padding-left:max(0px,calc((100% - 900px)/2 - 0px));flex:1}
+/* просмотр документа — по макету Figma «Сертификат — просмотр» (Desktop 1440 / Tablet 834 / Phone 390) */
+.viewer{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgb(30 30 30/.7);color:#FBF7EE;overscroll-behavior:contain}
+.viewer[open]{display:grid;grid-template-columns:52px minmax(0,900px) 52px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:". top ." "prev img next" ". bottom .";justify-content:center;align-items:center;column-gap:clamp(24px,9vw,134px);row-gap:28px;padding:36px clamp(20px,4.3vw,62px) 32px;animation:vin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0}}
+.viewer::backdrop{background:transparent}
+.v-top{grid-area:top;min-width:0;align-self:start}
+.v-top h2{margin:0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:52px;color:#FBF7EE;text-wrap:balance}
+#v-close{position:absolute;top:36px;right:clamp(20px,4.3vw,62px)}
 .v-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #D9997A;background:transparent;color:#F2D3C4;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,transform .12s}
 .v-btn:hover{background:rgb(217 153 122/.18)}.v-btn:active{transform:scale(.94)}
 .v-btn:focus-visible,.v-thumb:focus-visible{outline:2px solid #F2D3C4;outline-offset:3px}
-.v-mid{display:grid;grid-template-columns:52px minmax(0,900px) 52px;justify-content:space-between;align-items:center;gap:16px;min-height:0;height:100%;padding-inline:clamp(0px,5vw,73px)}
-.v-img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 8px 18px rgb(0 0 0/.35))}
-.v-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:min(900px,100%);justify-self:center}
+.v-mid{display:contents}#v-prev{grid-area:prev}#v-next{grid-area:next}
+.v-frame{grid-area:img;justify-self:center;width:min(100%,calc((100dvh - 262px) * 900 / 617));aspect-ratio:900/617;overflow:hidden;border-radius:4px;background:#FBF7EE;box-shadow:0 14px 34px rgb(0 0 0/.35)}
+.v-img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.066);user-select:none;-webkit-user-drag:none;touch-action:pan-y pinch-zoom;transition:opacity .2s}
+.v-img.v-swap{opacity:0}
+.v-bottom{grid-area:bottom;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
 .v-thumbs{grid-column:2;display:flex;gap:12px}
-.v-thumb{width:104px;height:72px;padding:0;border:3px solid transparent;border-radius:5px;background:none;overflow:hidden;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
-.v-thumb img{width:100%;height:100%;object-fit:cover}
-.v-thumb[aria-current="true"]{opacity:1;border-color:#D9997A}
-.v-count{justify-self:end;font-size:14px;color:#C4B39C;white-space:nowrap}
-@media(max-width:699px){
-.viewer[open]{padding:16px;gap:12px}
-.v-mid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:16px 24px;padding:0}
-.v-mid .v-img{grid-column:1/-1;grid-row:1}.v-mid .v-btn{grid-row:2}#v-prev{justify-self:end}#v-next{justify-self:start}
-.v-bottom{grid-template-columns:1fr;justify-items:center}.v-thumbs{grid-column:1}.v-count{justify-self:center}
-.v-thumb{width:80px;height:56px}
+.v-thumb{width:104px;height:71px;padding:0;border:2px solid transparent;border-radius:4px;background:#FBF7EE;overflow:hidden;cursor:pointer;box-shadow:0 6px 14px rgb(0 0 0/.3);transition:border-color .2s,transform .15s}
+.v-thumb img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.066)}
+.v-thumb:hover{transform:translateY(-2px)}
+.v-thumb[aria-current="true"]{border-color:#D9997A}
+.v-count{grid-column:3;justify-self:end;font:500 14px/22px 'Manrope',system-ui,sans-serif;color:#C4B39C;white-space:nowrap}
+@media(max-width:1023px){
+.viewer[open]{grid-template-columns:52px minmax(0,1fr) 52px;grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr);grid-template-areas:"top top top" ". . ." "img img img" "prev thumbs next" "count count count" ". . .";column-gap:12px;row-gap:16px;padding:24px 20px}
+.v-top{padding-right:68px}.v-top h2{font-size:clamp(24px,3.6vw,30px)}
+#v-close{top:24px;right:20px}
+.v-frame{width:min(100%,calc((100dvh - 330px) * 900 / 617))}
+.v-bottom{display:contents}
+.v-thumbs{grid-area:thumbs;justify-self:center}
+.v-count{grid-area:count;justify-self:center}
 }
-@media(prefers-reduced-motion:reduce){.viewer[open]{animation:none}.scan{transition:color .2s}}
+@media(max-width:379px){.v-thumb{width:84px;height:57px}}
+@media(prefers-reduced-motion:reduce){.viewer[open]{animation:none}.scan{transition:color .2s}.v-thumb,.v-img{transition:none}}
 @media(prefers-reduced-transparency:reduce){.panel{background:#221A13;backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* первый экран по макету Figma «Первый экран — Desktop 1440» */
 header .bar{min-height:73.6px}
@@ -756,8 +763,8 @@ header.hide{transform:translateY(calc(-100% - 12px))}
 
 <dialog class="viewer" id="viewer" aria-labelledby="v-title">
   <div class="v-top"><h2 id="v-title"></h2><button type="button" class="v-btn" id="v-close" aria-label="Fermer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-  <div class="v-mid"><button type="button" class="v-btn" id="v-prev" aria-label="Document précédent"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-8 8 8 8"/></svg></button><img class="v-img" id="v-img" src="../img/diploma-hse.jpg" alt=""><button type="button" class="v-btn" id="v-next" aria-label="Document suivant"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l8 8-8 8"/></svg></button></div>
-  <div class="v-bottom"><div class="v-thumbs"><button type="button" class="v-thumb" data-i="0" aria-label="Diplôme HSE, Moscou"><img src="../img/diploma-hse.jpg" alt="" loading="lazy"></button><button type="button" class="v-thumb" data-i="1" aria-label="Certificat d'hypnopraticien"><img src="../img/cert-hypnose.jpg" alt="" loading="lazy"></button></div><span class="v-count" id="v-count" aria-live="polite"></span></div>
+  <div class="v-mid"><button type="button" class="v-btn" id="v-prev" aria-label="Document précédent"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-8 8 8 8"/></svg></button><div class="v-frame"><img class="v-img" id="v-img" src="../img/diploma-hse.jpg" alt=""></div><button type="button" class="v-btn" id="v-next" aria-label="Document suivant"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l8 8-8 8"/></svg></button></div>
+  <div class="v-bottom"><div class="v-thumbs"><button type="button" class="v-thumb" data-i="0" aria-label="Diplôme HSE, Moscou"><img src="../img/diploma-hse-thumb.jpg" alt="" loading="lazy"></button><button type="button" class="v-thumb" data-i="1" aria-label="Certificat d'hypnopraticien"><img src="../img/cert-hypnose-thumb.jpg" alt="" loading="lazy"></button></div><span class="v-count" id="v-count" aria-live="polite"></span></div>
 </dialog>
 
 <script>
@@ -987,6 +994,7 @@ header.hide{transform:translateY(calc(-100% - 12px))}
   const show = (i) => {
     cur = (i + docs.length) % docs.length;
     const img = document.getElementById('v-img');
+    if (v.open && !img.src.endsWith(docs[cur].src)) { img.classList.add('v-swap'); requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove('v-swap'))); }
     img.src = docs[cur].src; img.alt = docs[cur].alt;
     document.getElementById('v-title').textContent = docs[cur].title;
     document.getElementById('v-count').textContent = `${cur + 1} sur ${docs.length}`;
@@ -998,6 +1006,7 @@ header.hide{transform:translateY(calc(-100% - 12px))}
   document.getElementById('v-prev').addEventListener('click', () => show(cur - 1));
   document.getElementById('v-next').addEventListener('click', () => show(cur + 1));
   document.getElementById('v-close').addEventListener('click', () => v.close());
+  v.addEventListener('click', (e) => { if (!e.target.closest('.v-frame, .v-btn, .v-thumb, .v-top h2')) v.close(); });
   v.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   v.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   let x0 = null;
