@@ -68,7 +68,10 @@ header:not(.solid) nav.menu a:hover,header:not(.solid) nav.menu a[aria-current="
 .sheet a:hover,.sheet a[aria-current="true"]{background:var(--sand2)}
 .sheet .btn{margin-top:6px;width:100%}
 @media(max-width:960px){nav.menu{display:none}.menu-btn{display:inline-flex}.bar>.right>.btn{display:none}}
-@media(min-width:961px){.sheet{display:none}}
+/* меню в одну строку: если пункты не помещаются, шапка сворачивает их в гамбургер (класс .compact ставит скрипт) */
+.logo,.right,nav.menu a{flex:none}.logo b,.logo span,nav.menu a,.bar .btn{white-space:nowrap}
+header.compact nav.menu{display:none}header.compact .menu-btn{display:inline-flex}
+@media(min-width:961px){header:not(.compact) .sheet{display:none}}
 
 /* первый экран */
 .hero{position:relative;overflow:hidden;min-height:clamp(640px,60vw,900px);display:flex;align-items:center;background:#E9DCC6}
@@ -962,6 +965,17 @@ header.hide{transform:translateY(calc(-100% - 12px))}
     if (open) sheet.querySelector('a').focus();
   };
   btn.addEventListener('click', () => setOpen(!sheet.classList.contains('open')));
+  // гамбургер вместо переноса пунктов меню на вторую строку
+  const bar = hd.querySelector('.bar'), menu = hd.querySelector('nav.menu');
+  const fit = () => {
+    hd.classList.remove('compact');
+    if (getComputedStyle(menu).display === 'none') return;
+    const tight = menu.scrollWidth > menu.clientWidth + 1 || bar.scrollWidth > bar.clientWidth + 1;
+    hd.classList.toggle('compact', tight);
+    if (!tight && sheet.classList.contains('open')) setOpen(false);
+  };
+  new ResizeObserver(fit).observe(bar);
+  if (document.fonts) document.fonts.ready.then(fit);
   for (const a of sheet.querySelectorAll('a')) a.addEventListener('click', () => setOpen(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) { setOpen(false); btn.focus(); } });
   document.addEventListener('click', (e) => { if (sheet.classList.contains('open') && !sheet.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
